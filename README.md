@@ -20,18 +20,19 @@ Stretch goals, if time allows: test whether multi-scale derivatives improve accu
 | Data | Source |
 |---|---|
 | Bare-earth DEM, 1 m | USGS 3DEP, project CA_SierraNevada_B22 (2021–2022), via [The National Map API](https://tnmaccess.nationalmap.gov/api/v1/docs) |
-| Sentinel-2 Level-2A | [Copernicus](https://dataspace.copernicus.eu/), for the chapter exercises and an NDVI canopy layer |
+| Sentinel-2 Level-2A | [Copernicus](https://dataspace.copernicus.eu/), for an NDVI canopy layer |
 | Training polygons | Road, ditch, hillslope and drainage polygons digitized from hillshade and local relief |
 
 Study area: an 8.5 km² bounding box in the Iowa Hill district, with one sub-area held out for testing. Exact coordinates are not published in this repository.
 
 ## Methods
 
-1. Complete the Chapter 11 exercises on the Sentinel-2 scene over Iowa Hill.
-2. Derive curvature, a local relief model (Kokalj and Hesse 2017) and sky-view factor (Zakšek et al. 2011), with window sizes scaled to feature widths (about 2–10 m).
-3. Compare derivative values by class, the terrain version of the chapter's spectral profiles, and run k-means on the standardized stack.
-4. Train CART (`rpart`) on class-balanced samples, with roads and ditches merged into one linear-feature class, and predict across the stack.
-5. Assess accuracy with a full confusion matrix, overall accuracy, kappa, producer's and user's accuracy, and F1 (Maxwell et al. 2021), under random and spatially blocked 5-fold cross-validation, then on the held-out sub-area.
+The Chapter 11 exercises are completed separately and are not part of this repository.
+
+1. Derive curvature, a local relief model (Kokalj and Hesse 2017) and sky-view factor (Zakšek et al. 2011), with window sizes scaled to feature widths (about 2–10 m).
+2. Compare derivative values by class, the terrain version of the chapter's spectral profiles, and run k-means on the standardized stack.
+3. Train CART (`rpart`) on class-balanced samples, with roads and ditches merged into one linear-feature class, and predict across the stack.
+4. Assess accuracy with a full confusion matrix, overall accuracy, kappa, producer's and user's accuracy, and F1 (Maxwell et al. 2021), under random and spatially blocked 5-fold cross-validation, then on the held-out sub-area.
 
 ## Deliverables and limitations
 
