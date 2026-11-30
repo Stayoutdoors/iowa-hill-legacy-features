@@ -1,0 +1,41 @@
+# Large or regenerable data: the acquisition script recreates these
+data/dem/
+*.tif
+*.tiff
+*.laz
+*.las
+*.lasd
+*.gdb/
+*.aux.xml
+*.ovr
+
+# Private locations: never publish
+known_mines*
+mine_features*
+property*
+data/private/
+data/study_area.geojson
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Rdata
+.httr-oauth
+
+# Quarto render output
+/.quarto/
+analysis/*_files/
+analysis/*.html
+_freeze/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
