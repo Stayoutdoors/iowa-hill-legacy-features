@@ -1,71 +1,68 @@
 # Legacy Roads and Ditches at Iowa Hill
 
-Final project for Environmental Data Science (GEOG 704) and Remote Sensing I (GEOG 610), San Francisco State University.
+Combined final project for GEOG 704 Environmental Data Science and GEOG 610 Remote Sensing of the Environment I, San Francisco State University, Fall 2026. It is also a pilot for planned thesis research on detecting abandoned mine features from LiDAR.
 
-This project applies the supervised classification workflow of the Imagery and Classification Models chapter in [*Introduction to Environmental Data Science*](https://bookdown.org/igisc/EnvDataSci/) (Davis) to LiDAR terrain derivatives, to map legacy roads and water ditches at Iowa Hill, California. It is also a pilot for planned thesis research on detecting abandoned mine features.
-
-## Background
-
-Iowa Hill is a Placer County gold district worked by hydraulic and drift mining from 1853 into the 1930s (Clark 1970). Legacy roads and water ditches now lie under dense forest canopy. Legacy roads under canopy have been mapped from LiDAR before (Sherba et al. 2014; Wiskes et al. 2023). Chapter 11 classifies Sentinel-2 bands with CART. Here, the stack is terrain derivatives, which tests whether the workflow transfers from spectral data to topographic data.
+The project adapts the classification workflow from the "Imagery and Classification Models" chapter of Davis's *Introduction to Environmental Data Science* from Sentinel-2 imagery to terrain derivatives from a 1 m USGS 3DEP LiDAR DEM, to map legacy roads and water ditches under forest canopy at Iowa Hill, California.
 
 ## Research questions
 
-1. Can CART trained on curvature, local relief and sky-view factor separate legacy linear features (roads and ditches) from natural terrain?
-2. How much does random cross-validation, the chapter's method, overstate accuracy compared with spatially blocked cross-validation?
+1. Can a CART model trained on terrain derivatives separate legacy roads and ditches from natural terrain?
+2. How much does the book's random cross-validation overstate accuracy compared with testing on a held-out area?
 
-Stretch goals, if time allows: test whether multi-scale derivatives improve accuracy, and separate ditches from roads by their grade along each segment.
+## Results
 
-## Data
+| Validation | Overall accuracy | Kappa |
+|---|---|---|
+| Random 5-fold cross-validation | 52.4% | 0.41 |
+| Held-out test area | 44.8% | 0.31 |
 
-| Data | Source |
+Random cross-validation overstated accuracy compared with testing on new ground. Drainages classified best (producer's accuracy 0.72 on the test area). Half of the test-area ditches were classified as drainage, and roads were often classified as hillslope: per-pixel terrain values from a 1 m DEM did not reliably separate these features.
+
+In Section One, R and ESA SNAP k-means classifications of the same NDGI raster agreed on every pixel once their class labels were matched.
+
+## Scripts
+
+Run in order from the project root (open `iowa-hill-legacy-features.Rproj`).
+
+| Script | What it does |
 |---|---|
-| Bare-earth DEM, 1 m | USGS 3DEP, project CA_SierraNevada_B22 (2021–2022), via [The National Map API](https://tnmaccess.nationalmap.gov/api/v1/docs) |
-| Sentinel-2 Level-2A | [Copernicus](https://dataspace.copernicus.eu/), for an NDVI canopy layer |
-| Training polygons | Road, ditch, hillslope and drainage polygons digitized from hillshade and local relief |
+| `scripts/00_setup.R` | Libraries and the study area bounding box (placeholder) |
+| `scripts/01_sentinel2_kmeans.R` | Section One: Sentinel-2 displays, crop, NDVI/NDGI, k-means, and comparison with SNAP |
+| `scripts/02_get_dem.py` | Downloads, mosaics, and clips the 1 m DEM from The National Map |
+| `scripts/03_terrain_derivatives.R` | Hillshade, curvature, local relief, sky-view factor, terrain stack |
+| `scripts/04_cart_classification.R` | CART Model 1 (book method) and Model 2 (balanced classes, no DEM), prediction |
+| `scripts/05_validation.R` | Random 5-fold cross-validation vs. held-out test area |
+| `scripts/svf.R` | Sky-view factor function |
 
-Study area: an 8.5 km² bounding box in the Iowa Hill district, with one sub-area held out for testing. Exact coordinates are not published in this repository.
+## Data and privacy
 
-## Methods
+Large data and location-specific files are not in this repository. Placeholders mark where they go.
 
-The Chapter 11 exercises are completed separately and are not part of this repository.
+- **Study area coordinates are withheld.** Enter your own bounding box in `scripts/00_setup.R` and center point in `scripts/02_get_dem.py`. The original study area was about 2.7 × 3.4 km in the Iowa Hill district.
+- **Training polygons and the test area are withheld.** `scripts/04_cart_classification.R` describes the shapefiles it expects (a `class` field with Ditch, Drainage, Hillslope, Hydraulic_Pit, Road).
+- **Sentinel-2:** scene `S2A_MSIL2A_20210628T184921_N0500_R113_T10SFJ_20230203T022536` from the [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/), unzipped into `data/sentinel2/`.
+- **DEM:** written by `scripts/02_get_dem.py` from USGS 3DEP project CA_SierraNevada_B22 via [The National Map](https://apps.nationalmap.gov/tnmaccess/).
+- **SNAP:** the k-means comparison uses a raster exported from [SNAP](https://step.esa.int/main/toolboxes/snap/) 14.0.2 (settings in `images/`).
 
-1. Derive curvature, a local relief model (Kokalj and Hesse 2017) and sky-view factor (Zakšek et al. 2011), with window sizes scaled to feature widths (about 2–10 m).
-2. Compare derivative values by class, the terrain version of the chapter's spectral profiles, and run k-means on the standardized stack.
-3. Train CART (`rpart`) on class-balanced samples, with roads and ditches merged into one linear-feature class, and predict across the stack.
-4. Assess accuracy with a full confusion matrix, overall accuracy, kappa, producer's and user's accuracy, and F1 (Maxwell et al. 2021), under random and spatially blocked 5-fold cross-validation, then on the held-out sub-area.
+R packages: terra, stringr, RColorBrewer, rpart, rpart.plot. Python packages: requests, rasterio.
 
-## Deliverables and limitations
+## Sky-view factor and AI disclosure
 
-Deliverables are a Quarto report, this repository (Python for acquisition, R for analysis), and road and ditch layers for future thesis work.
-
-Expected limitations: pixel classifiers fragment narrow features, which points to object-based methods (Sherba et al. 2014); linear features are a rare class; ground returns thin under canopy (Cățeanu and Ciubotaru 2021); and training labels come from interpretation, not field verification.
-
-## Repository layout
-
-```
-acquisition/   Python: DEM download and preparation
-analysis/      R / Quarto: derivatives, CART, validation, report
-data/          training polygons (DEMs and other large files are not committed)
-outputs/       figures and tables
-```
+I could not find an existing sky-view factor function in R, and I was unable to make one on my own. I uploaded Zakšek et al. (2011) to Claude (Anthropic) and prompted it to design a lesson plan that taught me how to build the function in R. The function, its annotations, and the lesson are published separately: [Stayoutdoors/sky-view-factor-r](https://github.com/Stayoutdoors/sky-view-factor-r).
 
 ## References
 
-Cățeanu, Mihnea, and Arcadie Ciubotaru. 2021. "The Effect of LiDAR Sampling Density on DTM Accuracy for Areas with Heavy Forest Cover." *Forests* 12 (3): 265. https://doi.org/10.3390/f12030265.
+Davis, Jerry D. n.d. *Introduction to Environmental Data Science*. Online edition. Institute for Geographic Information Science, San Francisco State University.
 
-Clark, William B. 1970. *Gold Districts of California*. California Division of Mines and Geology Bulletin 193. California Division of Mines and Geology.
+Esri. n.d. "How Curvature Works." ArcGIS Pro Tool Reference. https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/how-curvature-works.html.
 
-Davis, Jerry D. *Introduction to Environmental Data Science*. Online edition. San Francisco State University, Institute for Geographic Information Science. https://bookdown.org/igisc/EnvDataSci/.
+European Space Agency. n.d. "Level 2A Algorithms and Products." Sentinel-2 MSI Technical Guide. https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/level-2a-algorithms-products.
 
 Kokalj, Žiga, and Ralf Hesse. 2017. *Airborne Laser Scanning Raster Data Visualization*. Vol. 14. Prostor, Kraj, Čas. ZRC SAZU, Založba ZRC. https://doi.org/10.3986/9789612549848.
 
-Maxwell, Aaron E., Timothy A. Warner, and Luis Andrés Guillén. 2021. "Accuracy Assessment in Convolutional Neural Network-Based Deep Learning Remote Sensing Studies—Part 1: Literature Review." *Remote Sensing* 13 (13): 2450. https://doi.org/10.3390/rs13132450.
-
-Sherba, Jason, Leonhard Blesius, and Jerry Davis. 2014. "Object-Based Classification of Abandoned Logging Roads under Heavy Canopy Using LiDAR." *Remote Sensing* 6 (5): 4043–60. https://doi.org/10.3390/rs6054043.
-
-Wiskes, William, Leonhard Blesius, and Ellen Hines. 2023. "Identification of Abandoned Logging Roads in Point Reyes National Seashore." *Remote Sensing* 15 (13): 3369. https://doi.org/10.3390/rs15133369.
-
 Zakšek, Klemen, Kristof Oštir, and Žiga Kokalj. 2011. "Sky-View Factor as a Relief Visualization Technique." *Remote Sensing* 3 (2): 398–415. https://doi.org/10.3390/rs3020398.
+
+Zevenbergen, Lyle W., and Colin R. Thorne. 1987. "Quantitative Analysis of Land Surface Topography." *Earth Surface Processes and Landforms* 12 (1): 47–56. https://doi.org/10.1002/esp.3290120107.
 
 ## Author
 

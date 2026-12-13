@@ -1,5 +1,11 @@
-# Large or regenerable data: the acquisition script recreates these
+# Large or regenerable data: the acquisition script and the report recreate these
 data/dem/
+data/sentinel2/
+*.SAFE/
+*.jp2
+*.zip
+*.dim
+*.data/
 *.tif
 *.tiff
 *.laz
@@ -23,11 +29,11 @@ data/study_area.geojson
 .Rdata
 .httr-oauth
 
-# Quarto render output
+# Quarto render output (the final report HTML is committed on purpose)
 /.quarto/
-analysis/*_files/
-analysis/*.html
+*_files/
 _freeze/
+*.Rproj.user/
 
 # Python
 __pycache__/
@@ -39,3 +45,17 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# data/ holds inputs and outputs only; keep just the note
+data/*
+!data/README.md
+*.rds
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.qmd
+*.html
