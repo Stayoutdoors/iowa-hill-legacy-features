@@ -4,12 +4,32 @@ Combined final project for GEOG 704 Environmental Data Science and GEOG 610 Remo
 
 The project adapts the classification workflow from the "Imagery and Classification Models" chapter of Davis's *Introduction to Environmental Data Science* from Sentinel-2 imagery to terrain derivatives from a 1 m USGS 3DEP LiDAR DEM, to map legacy roads and water ditches under forest canopy at Iowa Hill, California.
 
+
+![Sky-view factor of 1 m LiDAR terrain](images/sky_view_factor.png)
+
+*Sky-view factor of the 1 m USGS 3DEP LiDAR DEM (16 directions, 10 m radius), calculated with a function written for this project. Legacy roads, water ditches, drainages, and hydraulic mining scars stand out under the forest canopy.*
+
 ## Research questions
 
 1. Can a CART model trained on terrain derivatives separate legacy roads and ditches from natural terrain?
 2. How much does the book's random cross-validation overstate accuracy compared with testing on a held-out area?
 
+## Terrain derivatives
+
+![Hillshade, curvature, local relief, and sky-view factor](images/terrain_derivatives.png)
+
+Four derivatives of the 1 m DEM form the classification stack. Sky-view factor shows small linear features most evenly, because it does not depend on a sun direction.
+
+![Detail of the sky-view factor](images/sky_view_factor_detail.png)
+
+*Sky-view factor detail at full resolution: contour-following ditches and roads and branching drainages.*
+
 ## Results
+
+![CART classification](images/cart_classification.png)
+
+*CART Model 2 classification. Roads and drainages trace convincingly across the north; the steep southern canyon walls are mislabeled as Hydraulic Pit and Drainage, because the hillslope training data came from gentle slopes.*
+
 
 | Validation | Overall accuracy | Kappa |
 |---|---|---|
