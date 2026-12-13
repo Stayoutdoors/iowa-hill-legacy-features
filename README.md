@@ -31,6 +31,10 @@ Four derivatives of the 1 m DEM form the classification stack. Sky-view factor s
 *CART Model 2 classification. Roads and drainages trace convincingly across the north; the steep southern canyon walls are mislabeled as Hydraulic Pit and Drainage, because the hillslope training data came from gentle slopes.*
 
 
+![CART Model 2 decision tree](images/cart_model2_tree.png)
+
+*CART Model 2 decision tree. With balanced classes and the DEM removed, the first split is on sky-view factor (enclosed ground goes left toward drainage and ditch), and local relief separates roads and ditches from hillslope.*
+
 | Validation | Overall accuracy | Kappa |
 |---|---|---|
 | Random 5-fold cross-validation | 52.4% | 0.41 |
