@@ -1,5 +1,5 @@
 #-------------------------------------
-# 04 Supervised classification (CART)
+# 03 Supervised classification (CART)
 # Follows the CART workflow in Davis, "Imagery and Classification Models":
 # sample points from training polygons, extract values, train rpart, predict.
 #
@@ -106,7 +106,7 @@ plot(test_area, add = TRUE, border = "black", lwd = 2)
 
 writeRaster(LC_IH, file.path("data", "iowahill_cart.tif"), overwrite = TRUE)
 
-# Save the samples and model for 05_validation.R
+# Save the samples and model for 04_validation.R
 saveRDS(list(sampdata_IH2 = sampdata_IH2, sampdata_test2 = sampdata_test2,
              cartmodel2 = cartmodel2, LCclass = LCclass),
         file.path("data", "cart_model2.rds"))

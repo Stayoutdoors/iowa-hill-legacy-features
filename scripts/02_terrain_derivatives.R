@@ -1,7 +1,7 @@
 #-------------------------------------
-# 03 Terrain derivatives
+# 02 Terrain derivatives
 # Hillshade, curvature, simplified local relief, and sky-view factor from
-# the 1 m DEM written by 02_get_dem.py, combined into one terrain stack.
+# the 1 m DEM written by 01_get_dem.py, combined into one terrain stack.
 #-------------------------------------
 
 source(file.path("scripts", "00_setup.R"))

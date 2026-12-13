@@ -1,11 +1,11 @@
 #-------------------------------------
-# 02 DEM acquisition with Python
+# 01 DEM acquisition with Python
 # Queries The National Map API for USGS 3DEP 1 m DEM tiles, keeps the
 # CA_SierraNevada_B22 project (QL1, 2021-2022), then mosaics and clips the
 # tiles to the study area while reading them remotely (no full download).
 # Output: data/iowahill_dem_1m.tif
 #
-# Run from the project root:  python scripts/02_get_dem.py
+# Run from the project root:  python scripts/01_get_dem.py
 # Requires: requests, rasterio
 #-------------------------------------
 
@@ -20,7 +20,7 @@ from rasterio.warp import transform_bounds
 #
 # PLACEHOLDER: the original Iowa Hill study area coordinates are withheld
 # from this public repository for privacy. Enter your own center point.
-# Use the same area as the bounding box in scripts/00_setup.R.
+# The original study area was about 2.7 km x 3.4 km (0.03 x 0.03 degrees).
 #-------------------------------------
 
 #Center point grid coordinates
@@ -28,7 +28,7 @@ center_lat = None   # <latitude,  e.g.  39.xxxxx>
 center_lon = None   # <longitude, e.g. -120.xxxxx>
 
 if center_lat is None or center_lon is None:
-    raise SystemExit("Set center_lat and center_lon in scripts/02_get_dem.py before running.")
+    raise SystemExit("Set center_lat and center_lon in scripts/01_get_dem.py before running.")
 
 #Building a bounding box around the center point.
 lat_buffer = 0.015

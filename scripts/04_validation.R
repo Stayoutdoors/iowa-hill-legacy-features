@@ -1,5 +1,5 @@
 #-------------------------------------
-# 05 Validation
+# 04 Validation
 # First the book's random 5-fold cross-validation, then the held-out test area,
 # to compare random and spatial validation.
 #
@@ -9,7 +9,7 @@
 
 source(file.path("scripts", "00_setup.R"))
 
-m = readRDS(file.path("data", "cart_model2.rds"))   # written by 04_cart_classification.R
+m = readRDS(file.path("data", "cart_model2.rds"))   # written by 03_cart_classification.R
 sampdata_IH2 = m$sampdata_IH2
 sampdata_test2 = m$sampdata_test2
 cartmodel2 = m$cartmodel2
