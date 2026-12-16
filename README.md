@@ -73,7 +73,7 @@ R packages: terra, rpart, rpart.plot. Python packages: requests, rasterio.
 
 ## Sky-view factor and AI disclosure
 
-I could not find an existing sky-view factor function in R, and I was unable to make one on my own. I uploaded Zakšek et al. (2011) to Claude (Anthropic) and prompted it to design a lesson plan that taught me how to build the function in R. The function, its annotations, and the lesson are published separately: [Stayoutdoors/sky-view-factor-r](https://github.com/Stayoutdoors/sky-view-factor-r).
+I couldn't find an existing sky-view factor function in R, so I built one from Zakšek et al. (2011). I used Claude (Anthropic) to turn the paper into a step-by-step lesson plan, then worked through it to write the function. The function, its annotations, and the lesson are published separately: [Stayoutdoors/sky-view-factor-r](https://github.com/Stayoutdoors/sky-view-factor-r).
 
 ## References
 
